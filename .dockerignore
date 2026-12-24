@@ -1,0 +1,6 @@
+*
+!agent/
+!prompts/
+!config.json
+**/__pycache__
+!deploy/target-requirements.txt

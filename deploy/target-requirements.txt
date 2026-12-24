@@ -1,0 +1,10 @@
+fastapi==0.162.0
+httpx==0.28.1
+pillow==13.0.0
+playwright==1.66.0
+pytest==9.2.0
+pytest-asyncio==1.4.1.post1
+pytest-xdist==3.8.0
+setuptools==84.2.1
+uvicorn==0.54.0
+wheel==0.48.0

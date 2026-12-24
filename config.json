@@ -1,0 +1,49 @@
+{
+  "target_repo": "your-org/your-repo",
+  "base_branch": "staging",
+  "branch_prefix": "impl-agent/",
+  "protected_branches": ["main", "staging"],
+  "git_author": {"name": "implement-agent", "email": "implement-agent@users.noreply.github.com"},
+  "commit_trailer": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "pr_footer": "🤖 Generated with [Claude Code](https://claude.com/claude-code) by implement-agent (local Docker)",
+  "implement": {
+    "model": "claude-opus-5-5",
+    "max_turns": 200,
+    "max_budget_usd": 25,
+    "timeout_seconds": 7200,
+    "setup_command": "python -m venv --system-site-packages /work/ws/venv && /work/ws/venv/bin/pip install -q --no-build-isolation -e '.[dev]' pytest-xdist Pillow",
+    "setup_timeout_seconds": 1800,
+    "allowed_tools": ["Bash", "Read", "Edit", "Write", "Glob", "Grep", "TodoWrite"],
+    "disallowed_tools": ["WebFetch", "WebSearch"]
+  },
+  "verify": {
+    "require_test_changes": true,
+    "source_extensions": [".py", ".js", ".cjs", ".mjs", ".ts", ".tsx", ".jsx"],
+    "non_source_prefixes": ["tests/", "e2e/", "docs/"],
+    "changed_tests_timeout_seconds": 1200,
+    "full_suite_command": "python -m pytest -q -p no:cacheprovider -n 8 --dist worksteal",
+    "full_suite_split": "tests",
+    "full_suite_parts": 10,
+    "full_suite_whole": [],
+    "fast_store": true,
+    "full_suite_after_fix": false,
+    "related_tests_limit": 60,
+    "related_tests_args": ["-n", "4", "--dist", "worksteal"],
+    "always_tests": [],
+    "baseline_failure_files": [],
+    "full_suite_timeout_seconds": 2400
+  },
+  "review": {
+    "max_fix_rounds": 3,
+    "fix_all_findings": true,
+    "fix_rounds_after_pass": 1,
+    "review_timeout_seconds": 7200
+  },
+  "parallel": {
+    "runs": 2,
+    "verify": 1
+  },
+  "slack": {
+    "progress_min_interval_seconds": 120
+  }
+}
